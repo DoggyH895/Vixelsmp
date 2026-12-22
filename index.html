@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIXEL SMP - Official Minecraft Server</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
+    header { background: linear-gradient(135deg, #1e293b, #065f46); padding: 4rem 1.5rem; text-align: center; border-bottom: 3px solid #10b981; }
+    h1 { font-size: 2.8rem; margin-bottom: 0.5rem; letter-spacing: 1px; }
+    .subtitle { color: #cbd5e1; font-size: 1.15rem; margin-bottom: 1.75rem; }
+    .ip-box { display: inline-flex; align-items: center; gap: 12px; background: #0f172a; border: 2px solid #10b981; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; transition: transform 0.15s; }
+    .ip-box:hover { transform: scale(1.03); }
+    .ip-text { font-family: monospace; font-size: 1.25rem; font-weight: bold; color: #34d399; }
+    .copy-badge { background: #10b981; color: #0f172a; font-weight: bold; font-size: 0.85rem; padding: 4px 10px; border-radius: 5px; }
+    .status { margin-top: 1rem; font-size: 0.95rem; color: #94a3b8; }
+    .container { max-width: 900px; margin: 2.5rem auto; padding: 0 1.5rem; display: grid; gap: 2rem; }
+    .card { background: #1e293b; padding: 1.75rem; border-radius: 12px; border: 1px solid #334155; }
+    h2 { color: #34d399; margin-bottom: 1rem; font-size: 1.5rem; }
+    ul { padding-left: 1.25rem; color: #e2e8f0; }
+    li { margin-bottom: 0.5rem; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+    .btn { background: #10b981; color: #0f172a; text-decoration: none; font-weight: bold; padding: 0.75rem 1.5rem; border-radius: 8px; transition: background 0.2s; }
+    .btn:hover { background: #34d399; }
+    .btn-discord { background: #5865F2; color: #ffffff; }
+    .btn-discord:hover { background: #4752c4; }
+    footer { text-align: center; padding: 2rem; color: #64748b; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>VIXEL SMP</h1>
+    <p class="subtitle">Survival • Economy • Custom Events • Java 1.21+</p>
+    <div class="ip-box" onclick="copyIP()">
+      <span class="ip-text" id="server-ip">Vixelsmp.mine.bz</span>
+      <span class="copy-badge" id="copy-label">COPY IP</span>
+    </div>
+    <p class="status" id="player-status">Checking live server status...</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Server Rules</h2>
+      <ul>
+        <li><strong>No Griefing or Stealing:</strong> Respect player builds and claimed land.</li>
+        <li><strong>No Cheating or X-Ray:</strong> Hacked clients, autoclickers, and unfair mods are banned.</li>
+        <li><strong>Be Respectful:</strong> Keep chat friendly—no hate speech, spam, or harassment.</li>
+        <li><strong>Follow Staff Instructions:</strong> Admin and moderator decisions are final.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Vote & Join the Community</h2>
+      <p>Vote daily for in-game crate keys and money, or hop into our Discord to chat with players.</p>
+      <div class="btn-group">
+        <a href="https://minecraftservers.org" target="_blank" class="btn">Vote Link #1</a>
+        <a href="https://planetminecraft.com" target="_blank" class="btn">Vote Link #2</a>
+        <a href="https://discord.com" target="_blank" class="btn btn-discord">Join Discord</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 VIXEL SMP. Not affiliated with Mojang or Microsoft.
+  </footer>
+
+  <script>
+    const serverIP = "Vixelsmp.mine.bz";
+
+    function copyIP() {
+      navigator.clipboard.writeText(serverIP);
+      const label = document.getElementById("copy-label");
+      label.textContent = "COPIED!";
+      setTimeout(() => { label.textContent = "COPY IP"; }, 2000);
+    }
+
+    fetch(`https://mcsrvstat.us{serverIP}`)
+      .then(res => res.json())
+      .then(data => {
+        const statusEl = document.getElementById("player-status");
+        if (data.online) {
+          statusEl.innerHTML = `🟢 <strong>Online:</strong> ${data.players.online} / ${data.players.max} players playing now`;
+        } else {
+          statusEl.innerHTML = `🔴 <strong>Server Offline</strong> — Check Discord for updates`;
+        }
+      })
+      .catch(() => {
+        document.getElementById("player-status").textContent = "Join in Minecraft using the IP above!";
+      });
+  </script>
+
+</body>
+</html>
